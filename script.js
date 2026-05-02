@@ -1,12 +1,9 @@
-function rock_paper_scissors() {
-    let player = prompt('Enter your choice: rock, paper, scissors: ').toLowerCase();
-
+function rock_paper_scissors(player) {
     let options = ['rock', 'paper', 'scissors'];
 
     let computer = options[Math.floor(Math.random() * options.length)];
 
     return {'player': player, 'computer': computer};
-
 }
 
 function win_or_lose(player, computer){
@@ -14,33 +11,45 @@ function win_or_lose(player, computer){
     let resultClass = '';
 
     if (player === computer) {
-        text += 'You draw!';
+        text += 'You draw! Try Again.' ;
         resultClass = 'draw';
-    } else if (player === 'Rock' && computer === 'Scissors'){
+    } 
+    
+    else if (player === 'rock' && computer === 'scissors'){
         text += `You win! ${player} smashes ${computer}.`;
         resultClass = 'win';
-    } else if (player === 'Rock' && computer === 'Paper') {
-        text += `You lose! ${computer} covers ${player}.`;
+    } 
+    
+    else if (player === 'rock' && computer === 'paper') {
+        text += `You lose! ${computer} covers ${player}. Try Again..`;
         resultClass = 'lose';
-    } else if (player === 'Paper' && computer === 'Rock') {
+    } 
+    
+    else if (player === 'paper' && computer === 'rock') {
         text += `You win! ${player} covers ${computer}.`;
         resultClass = 'win';
-    } else if (player === 'Paper' && computer === 'Scissors') {
-        text += `You lose. ${computer} cuts ${player}.`;
+    } 
+    
+    else if (player === 'paper' && computer === 'scissors') {
+        text += `You lose. ${computer} cuts ${player}. Try Again.`;
         resultClass = 'lose';
-    } else if (player === 'Scissors' && computer === 'Paper'){
-        text += `Yayy, you win!! ${player} cuts ${player}!`;
+    } 
+    
+    else if (player === 'scissors' && computer === 'paper'){
+        text += `You win! ${player} cuts ${player}!`;
         resultClass = 'win';
-    } else {
-        text += 'You lose. Rock smashes Scissors.';
+    } 
+    
+    else {
+        text += 'You lose.';
         resultClass = 'lose';
     }
 
     return { text: text, className: resultClass };
 }
 
-function playGame() {
-    let choices = rock_paper_scissors();
+function play(playerChoice) {
+    let choices = rock_paper_scissors(playerChoice);
     let result = win_or_lose(choices.player, choices.computer);
 
     let output = document.getElementById('output');
