@@ -21,7 +21,7 @@ function win_or_lose(player, computer){
     } 
     
     else if (player === 'rock' && computer === 'paper') {
-        text += `You lose! ${computer} covers ${player}. Try Again..`;
+        text += `You lose! ${computer} covers ${player}. Try Again.`;
         resultClass = 'lose';
     } 
     
@@ -36,7 +36,7 @@ function win_or_lose(player, computer){
     } 
     
     else if (player === 'scissors' && computer === 'paper'){
-        text += `You win! ${player} cuts ${player}!`;
+        text += `You win! ${player} cuts ${computer}!`;
         resultClass = 'win';
     } 
     
